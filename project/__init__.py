@@ -22,7 +22,7 @@ def check_description():
     if len(contents) < 100:
         raise check50.Failure(f"DESCRIPTION is not long enough.")
 
-    urls = re.findall("https?:\/\/[\w/\-?=%.]+\.[\w/\-?=%.]+", contents)
+    urls = re.findall('https?:\\/\\/[\\w/\\-?=%.]+\\.[\\w/\\-?=%.]+', contents)
     if not urls:
         raise check50.Failure(f"Video URL is missing.")
 
