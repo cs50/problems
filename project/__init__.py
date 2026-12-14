@@ -17,7 +17,7 @@ def check_design():
     if len(text) < 3000:
         raise check50.Failure(f"DESIGN.md is not long enough.")
 
-    urls = re.findall("https?:\/\/[\w/\-?=%.]+\.[\w/\-?=%.]+", text)
+    urls = re.findall('https?:\\/\\/[\\w/\\-?=%.]+\\.[\\w/\\-?=%.]+', text)
     if not urls:
         raise check50.Failure(f"Video URL is missing.")
 
