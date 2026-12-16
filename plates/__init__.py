@@ -51,6 +51,22 @@ def test_CS05():
     ).exit()
 
 
+@check50.check(exists)
+def test_ABCD0():
+    """input of ABCD0 yields output of Invalid"""
+    check50.run("python3 plates.py").stdin("ABCD0", prompt=True).stdout(
+        regex("Invalid"), "Invalid", regex=True
+    ).exit()
+
+
+@check50.check(exists)
+def test_ABCD1():
+    """input of ABCD1 yields output of Valid"""
+    check50.run("python3 plates.py").stdin("ABCD1", prompt=True).stdout(
+        regex("Valid"), "Valid", regex=True
+    ).exit()
+
+
 # First two chars are not letters
 @check50.check(exists)
 def test_50():
