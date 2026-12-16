@@ -113,7 +113,7 @@ def print_winner1():
     check50.run("./tideman_test 4 12").stdout("^Alice\n?$").exit(0)
 
 @check50.check(compiles)
-@check50.hidden("print_winner did not print winner of election")
+@check50.hidden("print_winner did not print winner of election when some pairs were tied or not locked")
 def print_winner2():
-    """print_winner prints winner of election when some pairs are tied"""
+    """print_winner prints winner of election when some pairs are tied and one pair is not locked"""
     check50.run("./tideman_test 4 13").stdout("^Charlie\n?$").exit(0)
