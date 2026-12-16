@@ -1,6 +1,10 @@
 check50:
   files: &check50_files
     - !exclude "*"
+    - !include "*.java"
+    - !exclude "**/__pycache__"
+    - !exclude "**/node_modules"
+    - !exclude "**/venv"
     - !require "Hack.java"
 
 submit50:
