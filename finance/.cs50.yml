@@ -2,12 +2,11 @@ check50:
   dependencies:
     - flask_session
   files: &check50_files
-    - !exclude "*"
-    - !include "requirements.txt"
-    - !include "templates/"
-    - !include "static/"
+    # Students may add modules, templates, and static assets, so collect
+    # everything except generated directories and videos.
     - !exclude "*.pyc"
     - !exclude "**/__pycache__"
+    - !exclude "**/flask_session"
     - !exclude "**/node_modules"
     - !exclude "**/venv"
     - !exclude "*.[mM][pP]4"
