@@ -229,6 +229,7 @@ int main(int argc, string argv[])
             break;
 
         case 12:
+            // Alice beats everyone; no ties, no cycles, so every pair is locked.
             pair_count = 6;
             pairs[0].winner = 1; pairs[0].loser = 2;
             pairs[1].winner = 0; pairs[1].loser = 1;
@@ -236,34 +237,32 @@ int main(int argc, string argv[])
             pairs[3].winner = 2; pairs[3].loser = 3;
             pairs[4].winner = 0; pairs[4].loser = 2;
             pairs[5].winner = 0; pairs[5].loser = 3;
-            locked[0][0] = false;
-            locked[0][1] = locked[0][2] = locked[0][3] = true;
-            locked[1][0] = locked[1][1] = false;
-            locked[1][2] = locked[1][3] = true;
-            locked[2][0] = locked[2][1] = locked[2][2] = false;
-            locked[2][3] = true;
-            locked[3][0] = locked[3][1] = locked[3][2] = locked[3][3] = false;
+
+            // Derive the graph from the pairs so the two can never disagree.
+            for (int i = 0; i < candidate_count; i++)
+                for (int j = 0; j < candidate_count; j++)
+                    locked[i][j] = false;
+            for (int i = 0; i < pair_count; i++)
+                locked[pairs[i].winner][pairs[i].loser] = true;
             print_winner();
             break;
 
         case 13:
             // Bob and Charlie tie, leaving five winning pairs.
             pair_count = 5;
-            for (int i = 0; i < 4; i++)
-                for (int j = 0; j < 4; j++)
-                    locked[i][j] = false;
-
             pairs[0].winner = 0; pairs[0].loser = 1;
             pairs[1].winner = 1; pairs[1].loser = 3;
             pairs[2].winner = 2; pairs[2].loser = 0;
             pairs[3].winner = 0; pairs[3].loser = 3;
             pairs[4].winner = 3; pairs[4].loser = 2;
 
-            // Skip David -> Charlie because Charlie -> Alice -> David is already locked.
-            locked[2][0] = true;
-            locked[0][1] = true;
-            locked[0][3] = true;
-            locked[1][3] = true;
+            // Derive the graph from the pairs, locking all but the final pair:
+            // David -> Charlie would close the cycle Charlie -> Alice -> David.
+            for (int i = 0; i < candidate_count; i++)
+                for (int j = 0; j < candidate_count; j++)
+                    locked[i][j] = false;
+            for (int i = 0; i < pair_count - 1; i++)
+                locked[pairs[i].winner][pairs[i].loser] = true;
             print_winner();
             break;
 
