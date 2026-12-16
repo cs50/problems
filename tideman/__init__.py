@@ -76,6 +76,12 @@ def add_pairs3():
     """add_pairs fills pairs array with winning pairs"""
     check50.run("./tideman_test 1 6").stdout("true true true ").exit(0)
 
+    # The six winning pairs may be added in any order.
+    test = check50.run("./tideman_test 7 17")
+    pairs = test.stdout().splitlines()
+    if test.exitcode != 0 or sorted(pairs) != ["0 3", "1 0", "2 0", "2 1", "2 3", "3 1"]:
+        raise check50.Failure("expected six distinct winning pairs")
+
 @check50.check(compiles)
 @check50.hidden("add_pairs function did not produce correct pairs")
 def add_pairs4():
@@ -85,8 +91,9 @@ def add_pairs4():
 @check50.check(compiles)
 @check50.hidden("sort_pairs did not correctly sort pairs")
 def sort_pairs1():
-    """sort_pairs sorts pairs of candidates by margin of victory"""
+    """sort_pairs sorts pairs of candidates by strength of victory"""
     check50.run("./tideman_test 3 8").stdout("0 2 0 1 2 1 ").exit(0)
+    check50.run("./tideman_test 7 18").stdout("2 0 2 3 2 1 3 1 0 3 1 0 ").exit(0)
 
 @check50.check(compiles)
 @check50.hidden("lock_pairs did not lock all pairs")

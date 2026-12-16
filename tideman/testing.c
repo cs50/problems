@@ -98,6 +98,26 @@ int main(int argc, string argv[])
             candidates[4] = "Eric";
             candidates[5] = "Frank";
             break;
+
+        case 7:
+        {
+            // Eleven voters, six distinct strengths. Candidate 0 loses twice.
+            candidate_count = 4;
+            candidates[0] = "Alice";
+            candidates[1] = "Bob";
+            candidates[2] = "Charlie";
+            candidates[3] = "David";
+            const int votes[4][4] = {
+                {0, 5, 0, 7},
+                {6, 0, 2, 3},
+                {11, 9, 0, 10},
+                {4, 8, 1, 0},
+            };
+            for (int i = 0; i < candidate_count; i++)
+                for (int j = 0; j < candidate_count; j++)
+                    preferences[i][j] = votes[i][j];
+            break;
+        }
     }
 
     // Test
@@ -294,6 +314,28 @@ int main(int argc, string argv[])
             for (int i = 0; i < candidate_count; i++)
                 for (int j = 0; j < candidate_count; j++)
                     printf("%s ", locked[i][j] ? "true" : "false");
+            break;
+
+        case 17:
+            add_pairs();
+            if (pair_count != 6)
+                return 1;
+            for (int i = 0; i < 6; i++)
+                printf("%i %i\n", pairs[i].winner, pairs[i].loser);
+            break;
+
+        case 18:
+            // Start with strengths 7, 10, 6, 9, 8, 11, independent of add_pairs.
+            pair_count = 6;
+            pairs[0] = (pair) {0, 3};
+            pairs[1] = (pair) {2, 3};
+            pairs[2] = (pair) {1, 0};
+            pairs[3] = (pair) {2, 1};
+            pairs[4] = (pair) {3, 1};
+            pairs[5] = (pair) {2, 0};
+            sort_pairs();
+            for (int i = 0; i < 6; i++)
+                printf("%i %i ", pairs[i].winner, pairs[i].loser);
             break;
     }
 }
