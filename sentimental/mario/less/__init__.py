@@ -55,14 +55,19 @@ def check_pyramid(output, correct):
     if output == correct:
         return
 
-    output = [line for line in output.splitlines() if line != ""]
-    correct = correct.splitlines()
+    # Use lines only for hints. The diff needs the original line endings.
+    actual_lines = output.splitlines()
+    expected_lines = correct.splitlines()
 
     help = None
-    if len(output) == len(correct):
-        if all(ol.rstrip() == cl for ol, cl in zip(output, correct)):
+    if output + "\n" == correct:
+        help = "Did you forget the newline at the end of your pyramid?"
+    elif "" in actual_lines:
+        help = "Did you print an extra blank line in your pyramid?"
+    elif len(actual_lines) == len(expected_lines):
+        if all(ol.rstrip() == cl for ol, cl in zip(actual_lines, expected_lines)):
             help = "Did you add too much trailing whitespace to the end of your pyramid?"
-        elif all(ol[1:] == cl for ol, cl in zip(output, correct)):
+        elif all(ol[1:] == cl for ol, cl in zip(actual_lines, expected_lines)):
             help = "Are you printing an additional character at the beginning of each line?"
 
     raise check50.Mismatch(correct, output, help=help)
