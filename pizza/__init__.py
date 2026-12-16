@@ -49,8 +49,12 @@ def test_regular():
 
 def check_invalid_args(command):
     check50.include("../check_exit.py")
-    if check50.run(f"python3 check_exit.py {command}").exit() != 0:
-        raise check50.Failure("Expected the program to exit with an error via sys.exit.")
+    process = check50.run(f"python3 check_exit.py {command}")
+    output = process.stdout(timeout=5)
+    if process.exitcode != 0:
+        raise check50.Failure("Expected the program to call sys.exit for invalid arguments.")
+    if not output.strip():
+        raise check50.Failure("Expected an error message for invalid arguments.")
 
 
 def regex(text):
