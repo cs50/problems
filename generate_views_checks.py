@@ -64,7 +64,6 @@ def write_check_config(required_files: list[str]) -> None:
     check50:
       files: &check50_files
       - !exclude "*"
-      - !include "*.sql"
     """
     FOOTER = """\
     

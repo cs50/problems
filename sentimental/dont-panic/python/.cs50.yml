@@ -2,6 +2,9 @@ check50:
   files: &check50_files
     - !exclude "*"
     - !include "*.py"
+    - !exclude "**/__pycache__"
+    - !exclude "**/node_modules"
+    - !exclude "**/venv"
     - !require "hack.py"
 
 submit50:
