@@ -1,7 +1,12 @@
 check50:
   files: &check50_files
     - !exclude "*"
-    - !include "dictionary.h"
+    - !include "*.c"
+    - !include "*.h"
+    - !exclude speller.c
+    - !exclude "**/__pycache__"
+    - !exclude "**/node_modules"
+    - !exclude "**/venv"
     - !require dictionary.c
 
 submit50:

@@ -1,6 +1,10 @@
 submit50:
   files: &submit50_files
     - !exclude "*"
+    - !include "*.py"
+    - !exclude "**/__pycache__"
+    - !exclude "**/node_modules"
+    - !exclude "**/venv"
     - !require mario.py
 
 check50:
