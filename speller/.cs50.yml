@@ -3,8 +3,10 @@ check50:
     - !exclude "*"
     - !include "*.c"
     - !include "*.h"
-    - !include "*.md"
     - !exclude speller.c
+    - !exclude "**/__pycache__"
+    - !exclude "**/node_modules"
+    - !exclude "**/venv"
     - !require dictionary.c
 
 submit50:
