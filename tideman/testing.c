@@ -247,7 +247,8 @@ int main(int argc, string argv[])
             break;
 
         case 13:
-            pair_count = 4;
+            // Bob and Charlie tie, leaving five winning pairs.
+            pair_count = 5;
             for (int i = 0; i < 4; i++)
                 for (int j = 0; j < 4; j++)
                     locked[i][j] = false;
@@ -256,6 +257,9 @@ int main(int argc, string argv[])
             pairs[1].winner = 1; pairs[1].loser = 3;
             pairs[2].winner = 2; pairs[2].loser = 0;
             pairs[3].winner = 0; pairs[3].loser = 3;
+            pairs[4].winner = 3; pairs[4].loser = 2;
+
+            // Skip David -> Charlie because Charlie -> Alice -> David is already locked.
             locked[2][0] = true;
             locked[0][1] = true;
             locked[0][3] = true;
