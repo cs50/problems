@@ -42,7 +42,7 @@ def test_table_created():
         db,
         """
         SELECT "name"
-        FROM "sqlite_schema"
+        FROM "sqlite_master"
         WHERE "type" = 'table'
         AND "name" NOT LIKE 'sqlite_%';
         """,
