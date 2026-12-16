@@ -1,7 +1,8 @@
 check50:
   files: &check50_files
     - !exclude "*"
-    - !include "*.R"
+    - !include "[1-5].R"
+    - !include "zelda.R"
     - !require "zelda.RData"
     - !require "2.RData"
     - !require "3.RData"

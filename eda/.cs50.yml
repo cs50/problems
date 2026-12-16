@@ -1,6 +1,11 @@
 check50:
   files: &check50_files
-    - !include "*"
+    - !exclude "**/__pycache__"
+    - !exclude "**/node_modules"
+    - !exclude "**/venv"
+    - !exclude "*.[mM][pP]4"
+    - !exclude "*.[mM][oO][vV]"
+    - !exclude "*.[aA][vV][iI]"
     - !require "eda.R"
 
 submit50:
