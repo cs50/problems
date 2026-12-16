@@ -74,6 +74,11 @@ def check_invalid_args(command):
     check50.include("../check_exit.py")
     process = check50.run(f"python3 check_exit.py {command}")
     output = process.stdout(timeout=5)
+    if process.exitcode == 2:
+        raise check50.Failure(
+            "Expected a non-zero exit status for invalid arguments.",
+            help="Did you call sys.exit with an error message?",
+        )
     if process.exitcode != 0:
         raise check50.Failure("Expected the program to call sys.exit for invalid arguments.")
     if not output.strip():
