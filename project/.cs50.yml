@@ -2,9 +2,9 @@ submit50:
   files: &submit50_files
     - !exclude "*"
     - !include "LICENSE"
-    - !include "R/*.R"
+    - !include "R/*.[rR]"
     - !include "man/*.Rd"
-    - !include "tests/**/*.R"
+    - !include "tests/**/*.[rR]"
     - !exclude "**/__pycache__"
     - !exclude "**/node_modules"
     - !exclude "**/venv"
