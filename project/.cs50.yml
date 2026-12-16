@@ -1,13 +1,11 @@
 submit50:
   files: &submit50_files
-    - !exclude "*"
-    - !include "LICENSE"
-    - !include "R/*.[rR]"
-    - !include "man/*.Rd"
-    - !include "tests/**/*.[rR]"
     - !exclude "**/__pycache__"
     - !exclude "**/node_modules"
     - !exclude "**/venv"
+    - !exclude "*.[mM][pP]4"
+    - !exclude "*.[mM][oO][vV]"
+    - !exclude "*.[aA][vV][iI]"
     - !require DESCRIPTION
     - !require NAMESPACE
     - !require R/
