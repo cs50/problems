@@ -14,33 +14,25 @@ def exists():
 @check50.check(exists)
 def test_no_arguments():
     """scourgify.py exits given no command-line arguments"""
-    exit = check50.run("python3 scourgify.py").exit()
-    if exit == 0:
-        raise check50.Failure(f"Expected non-zero exit code.")
+    check_invalid_args("scourgify.py")
 
 
 @check50.check(exists)
 def test_too_few_arguments():
     """scourgify.py exits given too few command-line arguments"""
-    exit = check50.run("python3 scourgify.py before.csv").exit()
-    if exit == 0:
-        raise check50.Failure(f"Expected non-zero exit code.")
+    check_invalid_args("scourgify.py before.csv")
 
 
 @check50.check(exists)
 def test_too_many_arguments():
     """scourgify.py exits given too many command-line arguments"""
-    check50.run("python3 scourgify.py before.csv after.csv before_long.csv").exit()
-    if exit == 0:
-        raise check50.Failure(f"Expected non-zero exit code.")
+    check_invalid_args("scourgify.py before.csv after.csv before_long.csv")
 
 
 @check50.check(exists)
 def test_invalid_file():
     """scourgify.py exits given invalid input file"""
-    exit = check50.run("python3 scourgify.py invalid_name.csv after.csv").exit()
-    if exit == 0:
-        raise check50.Failure(f"Expected non-zero exit code.")
+    check_invalid_args("scourgify.py invalid_name.csv after.csv")
 
 
 @check50.check(exists)
@@ -68,6 +60,12 @@ def test_clean_file_long():
 
     with open("after_long.csv", "r") as student_file, open("after_long_correct.csv") as check_file:
         compare_csv_files(student_file, check_file)
+
+
+def check_invalid_args(command):
+    check50.include("../check_exit.py")
+    if check50.run(f"python3 check_exit.py {command}").exit() != 0:
+        raise check50.Failure("Expected the program to exit with an error via sys.exit.")
 
 
 def compare_csv_files(student_file, check_file):
