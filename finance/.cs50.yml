@@ -2,9 +2,17 @@ check50:
   dependencies:
     - flask_session
   files: &check50_files
+    - !exclude "*"
+    - !include "requirements.txt"
+    - !include "templates/"
+    - !include "static/"
     - !exclude "*.pyc"
-    - !exclude __pycache__
-    - !exclude venv
+    - !exclude "**/__pycache__"
+    - !exclude "**/node_modules"
+    - !exclude "**/venv"
+    - !exclude "*.[mM][pP]4"
+    - !exclude "*.[mM][oO][vV]"
+    - !exclude "*.[aA][vV][iI]"
     - !require app.py
     - !require finance.db
     - !require helpers.py

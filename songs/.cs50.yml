@@ -1,7 +1,6 @@
 submit50:
   files: &submit50_files
     - !exclude "*"
-    - !include "*.sql"
     - !require 1.sql
     - !require 2.sql
     - !require 3.sql

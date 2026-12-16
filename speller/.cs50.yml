@@ -1,10 +1,7 @@
 check50:
   files: &check50_files
     - !exclude "*"
-    - !include "*.c"
-    - !include "*.h"
-    - !include "*.md"
-    - !exclude speller.c
+    - !include "dictionary.h"
     - !require dictionary.c
 
 submit50:

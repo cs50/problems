@@ -1,4 +1,9 @@
 submit50:
   files:
-    - !exclude node_modules
+    - !exclude "**/__pycache__"
+    - !exclude "**/node_modules"
+    - !exclude "**/venv"
+    - !exclude "*.[mM][pP]4"
+    - !exclude "*.[mM][oO][vV]"
+    - !exclude "*.[aA][vV][iI]"
   style: false
