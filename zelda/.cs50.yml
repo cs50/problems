@@ -1,7 +1,10 @@
 check50:
   files: &check50_files
     - !exclude "*"
-    - !include "*.R"
+    - !include "*.[rR]"
+    - !exclude "**/__pycache__"
+    - !exclude "**/node_modules"
+    - !exclude "**/venv"
     - !require "zelda.RData"
     - !require "2.RData"
     - !require "3.RData"

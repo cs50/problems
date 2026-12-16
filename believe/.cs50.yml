@@ -1,7 +1,10 @@
 check50:
   files: &check50_files
     - !exclude "*"
-    - !include "*.R"
+    - !include "*.[rR]"
+    - !exclude "**/__pycache__"
+    - !exclude "**/node_modules"
+    - !exclude "**/venv"
     - !require "believe.R"
     - !require "test-believe.R"
 

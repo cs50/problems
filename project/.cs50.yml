@@ -1,8 +1,11 @@
 submit50:
   files: &submit50_files
-    - !exclude "__pycache__"
-    - !exclude "node_modules"
-    - !exclude "venv"
+    - !exclude "**/__pycache__"
+    - !exclude "**/node_modules"
+    - !exclude "**/venv"
+    - !exclude "*.[mM][pP]4"
+    - !exclude "*.[mM][oO][vV]"
+    - !exclude "*.[aA][vV][iI]"
     - !require DESCRIPTION
     - !require NAMESPACE
     - !require R/
