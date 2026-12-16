@@ -1,8 +1,22 @@
 submit50:
   files: &submit50_files
-    - !exclude "__pycache__"
-    - !exclude "node_modules"
-    - !exclude "venv"
+    - !exclude "*"
+    # DESIGN.md may embed an entity relationship diagram.
+    - !include "*.[pP][nN][gG]"
+    - !include "*.[jJ][pP][gG]"
+    - !include "*.[jJ][pP][eE][gG]"
+    - !include "*.[sS][vV][gG]"
+    - !include "*.[gG][iI][fF]"
+    - !include "*.[wW][eE][bB][pP]"
+    - !include "*.[aA][vV][iI][fF]"
+    - !include "*.[bB][mM][pP]"
+    - !include "*.[tT][iI][fF]"
+    - !include "*.[tT][iI][fF][fF]"
+    - !include "*.[hH][eE][iI][cC]"
+    - !include "*.[hH][eE][iI][fF]"
+    - !exclude "**/__pycache__"
+    - !exclude "**/node_modules"
+    - !exclude "**/venv"
     - !require DESIGN.md
     - !require schema.sql
     - !require queries.sql
