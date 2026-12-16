@@ -11,26 +11,20 @@ def exists():
 @check50.check(exists)
 def test_no_arguments():
     """pizza.py exits given no command-line arguments"""
-    exit = check50.run("python3 pizza.py").exit()
-    if exit == 0:
-        raise check50.Failure(f"Expected non-zero exit code.")
+    check_invalid_args("pizza.py")
 
 
 @check50.check(exists)
 def test_not_exist():
     """pizza.py exits given non-existent file"""
-    exit = check50.run("python3 pizza.py non_existent.csv").exit()
-    if exit == 0:
-        raise check50.Failure(f"Expected non-zero exit code.")
+    check_invalid_args("pizza.py non_existent.csv")
 
 
 @check50.check(exists)
 def test_non_csv():
     """pizza.py exits given non-csv file"""
     check50.include("sicilian.txt")
-    exit = check50.run("python3 pizza.py sicilian.txt").exit()
-    if exit == 0:
-        raise check50.Failure(f"Expected non-zero exit code.")
+    check_invalid_args("pizza.py sicilian.txt")
 
 
 @check50.check(exists)
@@ -38,9 +32,7 @@ def test_too_many_arguments():
     """pizza.py exits given too many command-line arguments"""
     check50.include("regular.csv")
     check50.include("sicilian.csv")
-    check50.run("python3 pizza.py regular.csv sicilian.csv").exit()
-    if exit == 0:
-        raise check50.Failure(f"Expected non-zero exit code.")
+    check_invalid_args("pizza.py regular.csv sicilian.csv")
 
 
 @check50.check(exists)
@@ -53,6 +45,21 @@ def test_sicilian():
 def test_regular():
     """pizza.py renders prices from regular.csv"""
     check_table_rendering("regular")
+
+
+def check_invalid_args(command):
+    check50.include("../check_exit.py")
+    process = check50.run(f"python3 check_exit.py {command}")
+    output = process.stdout(timeout=5)
+    if process.exitcode == 2:
+        raise check50.Failure(
+            "Expected a non-zero exit status for invalid arguments.",
+            help="Did you call sys.exit with an error message?",
+        )
+    if process.exitcode != 0:
+        raise check50.Failure("Expected the program to call sys.exit for invalid arguments.")
+    if not output.strip():
+        raise check50.Failure("Expected an error message for invalid arguments.")
 
 
 def regex(text):

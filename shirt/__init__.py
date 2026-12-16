@@ -20,44 +20,41 @@ def exists():
 @check50.check(exists)
 def test_fewer_arguments():
     """shirt.py exits given zero command-line arguments"""
-    exit = check50.run("python3 shirt.py").exit()
-    if exit == 0:
-        raise check50.Failure(f"Expected non-zero exit code.")
+    check_invalid_args("shirt.py")
 
 
 @check50.check(exists)
 def test_one_argument():
     """shirt.py exits given one command-line argument"""
     check50.include("muppet_01.jpg")
-    exit = check50.run("python3 shirt.py muppet_01.jpg").exit()
-    if exit == 0:
-        raise check50.Failure(f"Expected non-zero exit code.")
+    check_invalid_args("shirt.py muppet_01.jpg")
 
 
 @check50.check(exists)
 def test_invalid_extension():
     """shirt.py exits given a file without a .jpg, .jpeg, or .png extension"""
     check50.include("invalid_extension.bmp")
-    exit = check50.run("python3 shirt.py invalid_extension.bmp").exit()
-    if exit == 0:
-        raise check50.Failure(f"Expected non-zero exit code.")
+    check_invalid_args("shirt.py invalid_extension.bmp out.bmp")
+
+
+@check50.check(exists)
+def test_invalid_output_extension():
+    """shirt.py exits given an output file with an unsupported extension"""
+    check50.include("muppet_01.jpg")
+    check_invalid_args("shirt.py muppet_01.jpg out.bmp")
 
 
 @check50.check(exists)
 def test_non_existent_file():
     """shirt.py exits given a non-existent file"""
-    exit = check50.run("python3 shirt.py non_existent_file.jpg out.jpg").exit()
-    if exit == 0:
-        raise check50.Failure(f"Expected non-zero exit code.")
+    check_invalid_args("shirt.py non_existent_file.jpg out.jpg")
 
 
 @check50.check(exists)
 def test_mismatched_extension():
     """shirt.py exits given an output file with a different extension than input file"""
     check50.include("muppet_01.jpg")
-    exit = check50.run("python3 shirt.py muppet_01.jpg muppet_01_out.png").exit()
-    if exit == 0:
-        raise check50.Failure(f"Expected non-zero exit code.")
+    check_invalid_args("shirt.py muppet_01.jpg muppet_01_out.png")
 
 
 @check50.check(exists)
@@ -65,9 +62,7 @@ def test_more_arguments():
     """shirt.py exits given more than two command-line arguments"""
     for file in ["muppet_01.jpg", "muppet_02.jpg", "muppet_03.jpg"]:
         check50.include(file)
-    exit = check50.run("python3 lines.py muppet_01.jpg muppet_02.jpg muppet_03.jpg").exit()
-    if exit == 0:
-        raise check50.Failure(f"Expected non-zero exit code.")
+    check_invalid_args("shirt.py muppet_01.jpg muppet_02.jpg muppet_03.jpg")
 
 
 @check50.check(exists)
@@ -104,6 +99,21 @@ def test_muppet_05():
 def test_muppet_06():
     """shirt.py correctly displays shirt on muppet_06.jpg"""
     test_shirt("muppet_06.jpg")
+
+
+def check_invalid_args(command):
+    check50.include("../check_exit.py")
+    process = check50.run(f"python3 check_exit.py {command}")
+    output = process.stdout(timeout=5)
+    if process.exitcode == 2:
+        raise check50.Failure(
+            "Expected a non-zero exit status for invalid arguments.",
+            help="Did you call sys.exit with an error message?",
+        )
+    if process.exitcode != 0:
+        raise check50.Failure("Expected the program to call sys.exit for invalid arguments.")
+    if not output.strip():
+        raise check50.Failure("Expected an error message for invalid arguments.")
 
 
 def test_shirt(photo):
